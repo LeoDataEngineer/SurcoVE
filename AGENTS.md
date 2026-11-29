@@ -34,6 +34,9 @@ No hay CI ni tests automatizados todavía. Si aparecen workflows, documentarlos 
 - Fuentes: solo NASA POWER se descarga realmente. GPM/MODIS/SMAP/GRACE/SRTM/
   CMIP6/SoilGrids aparecen en provenance, sin datos integrados ni credenciales
   Earthdata. ET₀, vigor, balance y erosión están marcados como proxies.
+- Visitas: `@vercel/analytics/react` se monta solo en `src/main.tsx`; la MPA hace
+  que cada navegación cuente como pageview. `public/sw.js` excluye `/_vercel/`
+  de la caché para no bloquear los eventos.
 - UI multipágina (Vite MPA, 8 archivos HTML en raíz, navegación normal en la
   misma pestaña): `index.html` (brújula), `rueda.html`, `rotaciones.html`,
   `escenarios.html`, `mapa.html`, `asistente.html`, `ficha.html`, `guia.html`.

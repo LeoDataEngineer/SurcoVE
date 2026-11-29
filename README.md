@@ -34,6 +34,17 @@ npm run build
 
 En PowerShell 5 ejecuta los tres comandos por separado: `&&` no es un separador válido.
 
+## Visitas
+
+`@vercel/analytics/react` se monta una sola vez en `src/main.tsx`. Como cada
+apartado es una página HTML independiente, Vercel registra un pageview por
+navegación sin código adicional. En `npm run dev` se usa el script de
+depuración: los eventos solo se imprimen en consola, no se envían. Para ver las
+visitas, activa **Analytics** en el proyecto de Vercel y despliega. Fuera de
+Vercel (por ejemplo en `npm run preview`) `/_vercel/insights/script.js` no
+existe y aparece un aviso inofensivo en consola. El service worker excluye
+`/_vercel/` de la caché para que los eventos siempre lleguen a la red.
+
 Si los archivos `bronce/power_*.json` ya existen, `npm run data` los reutiliza y solo
 recalcula plata y oro. Elimínalos para forzar una descarga nueva.
 
